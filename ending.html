@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>على طول 🎀</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Animate.css -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Tajawal:wght@400;700&display=swap" rel="stylesheet"/>
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4); /* بمبي */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      font-family: 'Tajawal', sans-serif;
+      position: relative;
+      padding-top: 80px;
+      overflow-x: hidden;
+    }
+
+    /* Floating bows */
+    .heart {
+      position: absolute;
+      bottom: -10px;
+      color: rgba(255, 255, 255, 0.9);
+      animation: floatUp 6s linear infinite;
+      font-size: 20px;
+      z-index: 1;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-800px) scale(1.5); opacity: 0; }
+    }
+
+    .content { text-align: center; z-index: 2; padding: 20px; }
+    h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 60px;
+      color: #d63384;
+      margin-bottom: 10px;
+      opacity: 0;
+    }
+    p {
+      font-size: 22px;
+      color: #b12a6f;
+      opacity: 0;
+      font-family: 'Tajawal', sans-serif;
+    }
+    .btn-replay {
+      background: #d63384;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      padding: 10px 25px;
+      margin-top: 40px;
+      transition: 0.3s;
+      font-size: 18px;
+      opacity: 0;
+      font-family: 'Tajawal', sans-serif;
+    }
+    .btn-replay:hover { background: #b12a6f; }
+
+    /* توقيع المصمم */
+    .designer-footer {
+      margin-top: 15px;
+      font-size: 16px;
+      color: #fff;
+      font-family: 'Tajawal', sans-serif;
+      opacity: 0; /* مخفي في البداية */
+      text-shadow: 0 2px 6px rgba(0,0,0,0.4);
+      font-weight: bold;
+    }
+
+    @media (max-width: 768px) {
+      h1 { font-size: 42px; }
+      p { font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+   <!-- Bows -->
+  <div id="hearts-container"></div>
+
+  <!-- Content -->
+  <div class="content">
+    <h1 id="line1"> حابب اقولك 🎀</h1>
+    <p id="line2">مهما الدنيا ودتنا فين...</p>
+    <p id="line3">هتفضل إنت أغلى حد عندي،</p>
+    <p id="line4">أمانى وبيتي اللي برتاح فيه 🎀</p>
+    <button class="btn-replay" id="replayBtn">إعادة 🎀</button>
+
+    <!-- توقيع المصمم -->
+    <div class="designer-footer" id="designerFooter">مصمم الموقع حسن جبر</div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // Floating bows generator
+    function createHearts() {
+      const container = document.getElementById("hearts-container");
+      let heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "🎀"; // فيونكة بدل القلب
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = 4 + Math.random() * 4 + "s";
+      heart.style.fontSize = 12 + Math.random() * 20 + "px";
+      container.appendChild(heart);
+      setTimeout(() => { heart.remove(); }, 8000);
+    }
+    setInterval(createHearts, 900);
+
+    // GSAP animations timeline
+    window.onload = () => {
+      const tl = gsap.timeline({delay: 0.5});
+      tl.to("#line1", {duration: 1.5, opacity: 1, y: -10, ease: "power2.out"})
+        .to("#line2", {duration: 1.2, opacity: 1, y: -10, ease: "power2.out"}, "+=0.5")
+        .to("#line3", {duration: 1.2, opacity: 1, y: -10, ease: "power2.out"}, "+=0.4")
+        .to("#line4", {duration: 1.2, opacity: 1, y: -10, ease: "power2.out"}, "+=0.4")
+        .to("#replayBtn", {duration: 1, opacity: 1, scale: 1.05, ease: "elastic.out(1, 0.4)"}, "+=0.6")
+        .to("#designerFooter", {duration: 1, opacity: 1, ease: "power2.out"}, "-=0.3"); 
+    };
+
+    // Replay button → يرجع لأول صفحة
+    document.getElementById("replayBtn").addEventListener("click", () => {
+      gsap.to("body", {
+        opacity: 0,
+        duration: 1.2,
+        ease: "power2.inOut",
+        onComplete: () => { window.location.href = "index.html"; }
+      });
+    });
+  </script>
+</body>
+</html>
